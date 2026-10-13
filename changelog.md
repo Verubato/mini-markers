@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.6.1
+
+Updated for patch 12.1.5.
+
 ## 4.6.0
 
 Added an option to glow the border of your current target's marker, with a choice of colour.
