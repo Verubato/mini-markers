@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.6.2
+
+Updated for patch 12.1.7.
+
 ## 4.6.1
 
 Updated for patch 12.1.5.
