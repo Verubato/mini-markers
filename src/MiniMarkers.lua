@@ -117,6 +117,8 @@ local function IsGuildmate(unit)
 	local unitGuild = GetGuildInfo(unit)
 	local playerGuild = GetGuildInfo("player")
 
+	-- A nil name can mean the unit's guild info has not loaded yet.
+	-- A secret name cannot be compared.
 	if not unitGuild or not playerGuild or mini:IsSecret(unitGuild) or mini:IsSecret(playerGuild) then
 		return true
 	end

@@ -63,4 +63,14 @@ fw.describe("MiniMarkers - the guild marker", function()
 
 		fw.eq(Texture(), GUILD_TEXTURE, "an unknown name does not strip a guildmate")
 	end)
+
+	fw.it("keeps the guild marker when the unit's guild name is secret", function()
+		SetGuilds("Secret Guild")
+		Nameplates.MarkSecret("Secret Guild")
+
+		env.Plate(UNIT)
+		env.Add(UNIT)
+
+		fw.eq(Texture(), GUILD_TEXTURE, "a name that cannot be compared does not strip a guildmate")
+	end)
 end)
