@@ -3,7 +3,7 @@ local addonName, addon = ...
 local mini = addon.Framework
 ---@class Db
 local dbDefaults = {
-	Version = 9,
+	Version = 10,
 
 	---@type table<string, {SpecId: number?, LastSeen: number?, LastAttempt: number?}>
 	SpecCache = {},
@@ -179,6 +179,22 @@ local function GetAndUpgradeDb()
 			vars.EnemyBorderEnabled = dbDefaults.EnemyBorderEnabled
 
 			vars.Version = 9
+		elseif vars.Version == 9 then
+			-- Players who turned off both friend and guild markers likely want this one off too.
+			local guild = vars.GuildEnabled
+			local friends = vars.FriendsEnabled
+
+			if guild == nil then
+				guild = dbDefaults.GuildEnabled
+			end
+
+			if friends == nil then
+				friends = dbDefaults.FriendsEnabled
+			end
+
+			vars.RecentAlliesEnabled = guild or friends
+
+			vars.Version = 10
 		end
 	end
 

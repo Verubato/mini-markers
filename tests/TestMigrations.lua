@@ -4,7 +4,7 @@
 local fw = require("TestFramework")
 local harness = require("AddonHarness")
 
-local CURRENT_VERSION = 9
+local CURRENT_VERSION = 10
 
 ---Logs in against a saved-variables table at an older shape and returns what the upgrade left.
 ---@param saved table
@@ -32,6 +32,43 @@ fw.describe("MiniMarkers - saved variable upgrades", function()
 		local db = Upgrade({ Version = 3 })
 
 		fw.eq(db.FriendsEnabled, true, "the blanked key landed on its default")
+	end)
+
+	fw.it("keeps the recent ally marker on for a profile that shows the guild marker", function()
+		local db = Upgrade({ Version = 9, GuildEnabled = true, FriendsEnabled = false })
+
+		fw.eq(db.RecentAlliesEnabled, true, "recent allies enabled")
+	end)
+
+	fw.it("keeps the recent ally marker on for a profile that shows the friend marker", function()
+		local db = Upgrade({ Version = 9, GuildEnabled = false, FriendsEnabled = true })
+
+		fw.eq(db.RecentAlliesEnabled, true, "recent allies enabled")
+	end)
+
+	fw.it("turns the recent ally marker off for a profile that hides friends and guild", function()
+		local db = Upgrade({ Version = 9, GuildEnabled = false, FriendsEnabled = false, RecentAlliesEnabled = true })
+
+		fw.eq(db.RecentAlliesEnabled, false, "recent allies disabled")
+	end)
+
+	fw.it("reads an unset friend or guild option as its default", function()
+		local db = Upgrade({ Version = 9, GuildEnabled = false })
+
+		fw.eq(db.RecentAlliesEnabled, true, "the friend option was never saved, so it is on")
+
+		db = Upgrade({ Version = 9, FriendsEnabled = false })
+
+		fw.eq(db.RecentAlliesEnabled, true, "the guild option was never saved, so it is on")
+	end)
+
+	fw.it("turns the recent ally marker on for a new profile", function()
+		local context = harness.Load("MiniMarkers")
+
+		_G.MiniMarkersDB = nil
+		harness.Login(context)
+
+		fw.eq(_G.MiniMarkersDB.RecentAlliesEnabled, true, "recent allies enabled")
 	end)
 
 	fw.it("leaves a profile stamped ahead of this build alone", function()
