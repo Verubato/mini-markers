@@ -21,6 +21,7 @@ local testFiles = {
 	"tests/TestNameplates.lua",
 	"tests/TestTargetGlow.lua",
 	"tests/TestClassIcons.lua",
+	"tests/TestGuild.lua",
 	"tests/TestInspect.lua",
 	"tests/TestInspectQueue.lua",
 }

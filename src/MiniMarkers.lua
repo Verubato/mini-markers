@@ -107,6 +107,23 @@ local function IsFriend(unit)
 	return bnFriendCache[key] == true
 end
 
+local function IsGuildmate(unit)
+	if not UnitIsInMyGuild(unit) then
+		return false
+	end
+
+	-- UnitIsInMyGuild can match on the first part of a two-part name alone,
+	-- so a guild name that is known and differs overrides it.
+	local unitGuild = GetGuildInfo(unit)
+	local playerGuild = GetGuildInfo("player")
+
+	if not unitGuild or not playerGuild or mini:IsSecret(unitGuild) or mini:IsSecret(playerGuild) then
+		return true
+	end
+
+	return unitGuild == playerGuild
+end
+
 local function IsOwnPet(unit)
 	return UnitIsUnit(unit, "pet")
 end
@@ -400,7 +417,7 @@ local function GetTextureForUnit(unit)
 		}
 	end
 
-	if db.GuildEnabled and UnitIsInMyGuild(unit) then
+	if db.GuildEnabled and IsGuildmate(unit) then
 		return {
 			Texture = guildIconTexture,
 			BackgroundEnabled = db.FriendlyBackgroundEnabled,
