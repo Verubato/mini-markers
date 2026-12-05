@@ -22,6 +22,7 @@ local testFiles = {
 	"tests/TestTargetGlow.lua",
 	"tests/TestClassIcons.lua",
 	"tests/TestGuild.lua",
+	"tests/TestRecentAllies.lua",
 	"tests/TestInspect.lua",
 	"tests/TestInspectQueue.lua",
 }

@@ -26,6 +26,7 @@ local creatureTypeTotem = 11
 local texturesRoot = "Interface\\AddOns\\" .. addonName .. "\\Textures\\"
 local friendIconTexture = texturesRoot .. "Friend.tga"
 local guildIconTexture = texturesRoot .. "Guild.tga"
+local recentAllyIconTexture = texturesRoot .. "RecentAlly.tga"
 local petIconTexture = texturesRoot .. "Pet.tga"
 local ownPetIconTexture = texturesRoot .. "OwnPet.blp"
 local circleShapeTexture = texturesRoot .. "Shapes\\Circle128x128.tga"
@@ -124,6 +125,26 @@ local function IsGuildmate(unit)
 	end
 
 	return unitGuild == playerGuild
+end
+
+local function IsRecentAlly(unit)
+	if
+		not C_RecentAllies
+		or not C_RecentAllies.IsRecentAllyByGUID
+		or not C_RecentAllies.IsSystemEnabled
+		or not C_RecentAllies.IsSystemEnabled()
+	then
+		return false
+	end
+
+	local guid = UnitGUID(unit)
+
+	-- The api refuses a secret argument from addon code.
+	if not guid or mini:IsSecret(guid) then
+		return false
+	end
+
+	return C_RecentAllies.IsRecentAllyByGUID(guid)
 end
 
 local function IsOwnPet(unit)
@@ -422,6 +443,19 @@ local function GetTextureForUnit(unit)
 	if db.GuildEnabled and IsGuildmate(unit) then
 		return {
 			Texture = guildIconTexture,
+			BackgroundEnabled = db.FriendlyBackgroundEnabled,
+			BackgroundShape = friendlyShape,
+			BackgroundPadding = friendlyBackgroundPadding,
+			BorderEnabled = friendlyBorderEnabled,
+			BorderColor = friendlyBorderColor,
+			Width = iconWidth,
+			Height = iconHeight,
+		}
+	end
+
+	if db.RecentAlliesEnabled and IsRecentAlly(unit) then
+		return {
+			Texture = recentAllyIconTexture,
 			BackgroundEnabled = db.FriendlyBackgroundEnabled,
 			BackgroundShape = friendlyShape,
 			BackgroundPadding = friendlyBackgroundPadding,

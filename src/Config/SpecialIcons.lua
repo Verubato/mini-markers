@@ -55,5 +55,22 @@ function M:Build()
 
 	guildChkBox:SetPoint("LEFT", friendsChkBox, "RIGHT", columnStep, 0)
 
+	if C_RecentAllies then
+		local recentAlliesChkBox = mini:Checkbox({
+			Parent = panel,
+			LabelText = "Recent Allies",
+			Tooltip = "Use a special icon for recent allies.",
+			GetValue = function()
+				return db.RecentAlliesEnabled
+			end,
+			SetValue = function(enabled)
+				db.RecentAlliesEnabled = enabled
+				addon:Refresh()
+			end,
+		})
+
+		recentAlliesChkBox:SetPoint("TOPLEFT", friendsChkBox, "BOTTOMLEFT", 0, -verticalSpacing / 4)
+	end
+
 	return panel
 end

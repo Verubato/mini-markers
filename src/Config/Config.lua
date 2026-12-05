@@ -16,6 +16,7 @@ local dbDefaults = {
 	PetsEnabled = false,
 	OwnPetEnabled = false,
 	FriendsEnabled = true,
+	RecentAlliesEnabled = true,
 	PvPEnabled = true,
 	ArenaOnlyEnabled = false,
 

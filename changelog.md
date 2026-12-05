@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Added a marker for your recent allies, with an option to turn it off.
+
 ## 4.6.3
 
 Fixed the guild marker showing on players from another guild who share a name with one of your guildmates.
