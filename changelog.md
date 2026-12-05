@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.6.3
 
 Fixed the guild marker showing on players from another guild who share a name with one of your guildmates.
 
