@@ -1,12 +1,12 @@
 # MiniMarkers bot reference
 
-Addon: MiniMarkers, version 4.6.3, by Verz.
+Addon: MiniMarkers, version 4.7.0, by Verz.
 Supported interface versions (from the .toc): 120107, 120105, 120100, 16001, 50504, 40402, 38002, 38000, 30405, 20506, 11509. This covers retail (12.1.7) and the Classic clients (Mists Classic, Cataclysm Classic, Wrath Classic, TBC Classic, Classic Era).
 Saved variables: MiniMarkersDB (account wide). Optional dependency: FrameSort (used for spec detection when present; MiniMarkers has its own inspector otherwise).
 
 ## What it does
 
-MiniMarkers draws an icon (a "marker") above unit nameplates: spec icons, role icons, class icons, or a custom texture, plus special icons for Battle.net friends, guild members, and pets. It was made mostly for arena to track teammate positioning, but works in any content. Markers only appear on nameplates, so nameplates must be enabled in the game for anything to show.
+MiniMarkers draws an icon (a "marker") above unit nameplates: spec icons, role icons, class icons, or a custom texture, plus special icons for Battle.net friends, guild members, recent allies, and pets. It was made mostly for arena to track teammate positioning, but works in any content. Markers only appear on nameplates, so nameplates must be enabled in the game for anything to show.
 
 ## Slash commands
 
@@ -22,9 +22,10 @@ For each nameplate, checks run in this order. The first match wins:
 4. Pets: your own pet uses a dedicated own-pet icon at full size (needs "My Pet" on). Other pets use the pet icon at 50% scale (needs "Pets" on).
 5. Battle.net friends get the friend icon (needs "Friends" on, Special Icons panel).
 6. Guild members get the guild icon (needs "Guild" on, Special Icons panel).
-7. Otherwise the unit must pass at least one filter (Allies, Enemies, Group, NPCs, PvP Flagged), then the role filters (Roles panel), and then gets an icon by type priority: spec -> role -> class -> texture. Only enabled icon types are considered; if none of the enabled types can produce an icon, no marker shows.
+7. Recent allies get the recent ally icon (needs "Recent Allies" on, Special Icons panel).
+8. Otherwise the unit must pass at least one filter (Allies, Enemies, Group, NPCs, PvP Flagged), then the role filters (Roles panel), and then gets an icon by type priority: spec -> role -> class -> texture. Only enabled icon types are considered; if none of the enabled types can produce an icon, no marker shows.
 
-Friend and guild icons apply regardless of the Allies/Group filters, and use the Friendly size/background/border settings.
+Friend, guild, and recent ally icons apply regardless of the Allies/Group filters, and use the Friendly size/background/border settings.
 
 Reaction rules: group members always count as friendly (this covers cross-faction / mercenary arena teammates). Neutral units count as friendly.
 
@@ -113,6 +114,7 @@ Role filters only take effect once at least one role is unchecked on that side. 
 
 - Friends (On): special icon for Battle.net (btag) friends. Only Battle.net friends who are online in WoW are detected; the in-game character friends list is not used.
 - Guild (On): special icon for guild members.
+- Recent Allies (On): special icon for players on the game's Recent Allies list. Only shown on clients that have Recent Allies (retail). When upgrading from an older version it starts off if both Friends and Guild were off.
 
 ## Hidden settings (saved variables only, no UI)
 
@@ -147,6 +149,7 @@ On Midnight clients and on WoW Forever (both run the 12.x interface, where the g
 
 - Enemy markers are not supported and are disabled. The Enemy Icon Types section, the Enemies filter, the Enemy size/position tab, the Enemy role filters, and "Red enemies" are all hidden from the options UI.
 - Battle.net friend detection fails when the game hides unit names, so friend icons may not show.
+- Recent ally detection fails when the game hides a unit's GUID, so recent ally icons may not show.
 - Totem detection is unavailable, so totems may be treated as NPCs.
 
 On clients that do not ship the game's class icon atlas, Class Icons draw nothing and the next enabled icon type is used instead.

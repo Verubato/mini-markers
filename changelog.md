@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.7.0
 
 Added a marker for your recent allies, with an option to turn it off. It starts off if you had already turned off both the friend and guild markers.
 
